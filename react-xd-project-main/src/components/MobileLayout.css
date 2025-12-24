@@ -27,11 +27,25 @@
 
 .mobile-frame__content {
   flex: 1;
-  padding: 20px;
+  padding: 0;
+  /* Removing padding here to let pages handle it, avoids double padding overflow */
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   overflow-y: auto;
+  overflow-x: hidden;
+  /* Force hide horizontal scroll */
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+}
+
+.mobile-frame__content::-webkit-scrollbar {
+  display: none;
 }
 
 /* Navigation arrows */
